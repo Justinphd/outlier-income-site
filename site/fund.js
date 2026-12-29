@@ -12,7 +12,8 @@
     return m < 24 ? p(m, 'month') : p(y, 'year') + (k ? ' ' + p(k, 'month') : '');
   };
   const $ = id => document.getElementById(id);
-  const state = { amt: 100000, from: 0, yr: null };
+  const LAST_YEAR = D.months[D.months.length - 1].slice(0, 4);
+  const state = { amt: 100000, from: 0, yr: LAST_YEAR };
   const crashes = D.cr.slice().sort((a, b) => a.fall - b.fall);
 
   // Static parts that depend only on the fund
@@ -26,7 +27,7 @@
     state.amt = Math.min(1e8, +String(e.target.value).replace(/[^0-9]/g, '') || 0);
     render();
   });
-  $('from').addEventListener('change', e => { state.from = +e.target.value; state.yr = null; render(); });
+  $('from').addEventListener('change', e => { state.from = +e.target.value; state.yr = LAST_YEAR; render(); });
   $('presets').addEventListener('click', e => {
     const b = e.target.closest('button'); if (b) { state.amt = +b.dataset.v; render(); }
   });

@@ -167,3 +167,5 @@ main.wrap { display: flex; flex-direction: column; gap: 56px; padding-top: 48px;
   .rng-row { padding: 5px 0; }
   .rng-row b { font-size: 18px; }
 }
+.bars-hint { margin: 16px 24px 0; font-size: 15px; font-weight: 600; color: var(--green); }
+@media (hover: none) { .bars-hint { font-size: 0; } .bars-hint::after { content: "Tap any year to see it month by month"; font-size: 15px; } }
