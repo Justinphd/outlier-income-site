@@ -60,6 +60,7 @@ main.wrap { display: flex; flex-direction: column; gap: 56px; padding-top: 48px;
 .fund-title { display: flex; flex-direction: column; gap: 8px; }
 .fund-title h1 { font-weight: 700; font-size: 64px; line-height: 1.05; }
 .fund-title .name { font-size: 20px; font-weight: 600; }
+.framing { max-width: 720px; margin-top: 8px; padding-left: 14px; border-left: 3px solid var(--jade); font-size: 18px; }
 
 .calc { background: var(--navy); color: #fff; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 32px; }
 .calc-inputs { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-end; }
