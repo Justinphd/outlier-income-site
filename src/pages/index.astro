@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Episodes from '../components/Episodes.astro';
+import { allFunds, fundPages } from '../lib/data';
+import { YOUTUBE_URL } from '../lib/config';
+import { day, int, money, payout, pct } from '../lib/format';
+---
+<Base title="Outlier Income: income funds, explained with data" description="We pay for the expensive data and run the analysis so you don’t have to. Income funds in plain English.">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>We pay for the expensive data so you don’t have to.</h1>
+        <p class="lead muted">See what income funds really hold, how they pay you and what could go wrong. The goal is to help more people retire early.</p>
+        <p class="cta"><a class="btn" href="/spyi/">See inside SPYI</a>{YOUTUBE_URL ? <a class="btn quiet" href={YOUTUBE_URL}>Subscribe on YouTube</a> : <a class="btn quiet" href="/episodes/">The series</a>}</p>
+      </div>
+      <div class="today">
+        {fundPages.map((f) => {
+          const calls = f.legs.filter((l) => l.side === 'Written' && l.type === 'Call');
+          return (
+            <a class="card" href={`/${f.ticker.toLowerCase()}/`}>
+              <p class="row"><span class="big tick">{f.ticker}</span><span class="small muted">Positions for {day(f.asof, false)}</span></p>
+              <ul>{calls.map((c) => <li><span>Call sold at <strong>{int(c.strike)}</strong></span><span class="muted">{pct(c.distance!)} above the market</span></li>)}</ul>
+              <dl><div><dt>Cost to buy them back</dt><dd class="big">{money(f.buyback_cost)}</dd></div><div><dt>Latest payout</dt><dd class="big j">{payout(f.latest_payout)}</dd></div></dl>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+    <section class="flow">
+      <h2>Insuring SPYI</h2>
+      <p class="narrow muted">Our first series. Five episodes on what happens when you add protection to one of the most popular income funds.</p>
+      <Episodes />
+    </section>
+    <section class="flow">
+      <h2>The fund tracker</h2>
+      <p class="narrow muted">We’re starting with SPYI. The other {allFunds.length - fundPages.length} NEOS funds will follow.</p>
+      <p><a class="link" href="/funds/">See all {allFunds.length} funds</a></p>
+    </section>
+  </div>
+</Base>
+<style>
+  section { margin-top: 96px; }
+  h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 750; letter-spacing: -.035em; line-height: 1.06; }
+  h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.022em; }
+  .hero { margin-top: 36px; display: grid; gap: 40px; }
+  .hero > * { margin: 0; }
+  .lead { font-size: 19px; margin: 20px 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { display: block; text-decoration: none; }
+  .card:is(a):hover { border-color: var(--jade); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .tick { font-size: 40px; }
+  ul { list-style: none; margin: 20px 0; }
+  li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--grid); font-size: 16px; }
+  dl { display: flex; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid var(--grid); }
+  dt { font-size: 14px; color: var(--muted); }
+  dd { font-size: 32px; margin-top: 8px; }
+  .j { color: var(--jade); }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 64px; margin-top: 72px; } section { margin-top: 128px; } }
+</style>

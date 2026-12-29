@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import Term from '../components/Term.astro';
+import Chart from '../components/Chart.astro';
+import FundPicture from '../components/FundPicture.astro';
+import { fundPages, siteData } from '../lib/data';
+import { NARROW, WIDE, coverageLine, payoutBars, pnlBars, pnlCumulative, returnStrip, spark } from '../lib/charts';
+import { day, int, list, money, month, payout, pct, signedPct, usd } from '../lib/format';
+import type { Fund } from '../lib/types';
+
+export function getStaticPaths() {
+  return fundPages.map((f) => ({ params: { ticker: f.ticker.toLowerCase() }, props: { f } }));
+}
+const { f } = Astro.props as { f: Fund };
+const t = f.ticker;
+const n = { w: NARROW, h: 240 }, w = { w: WIDE, h: 320 };
+
+const paid = f.payouts.filter((p) => p.amount !== null);
+const latest = paid.at(-1)!;
+const last12 = paid.slice(-12).reduce((s, p) => s + p.amount!, 0);
+const upcoming = f.payouts.find((p) => p.ex > f.asof);
+const payPending = latest.pay >= f.asof;
+const high = paid.reduce((a, b) => (b.amount! > a.amount! ? b : a));
+const low = paid.reduce((a, b) => (b.amount! < a.amount! ? b : a));
+const lastLower = [...paid.slice(0, -1)].reverse().find((p) => p.amount! < latest.amount!);
+const payoutLine = `${t} has paid out every month since ${month(paid[0].ex)}. ` +
+  (paid.at(-2)!.amount! > latest.amount! && lastLower ? `The latest payout is the lowest since ${month(lastLower.ex)}.` : `The latest is ${payout(latest.amount!)} a share.`);
+
+const calls = f.legs.filter((l) => l.side === 'Written' && l.type === 'Call');
+const cover = f.coverage.at(-1)!;
+const lastMonth = f.months.at(-1)!;
+const q = f.sec_quarter!;
+const qPremium = q.legs.reduce((s, l) => s + l.opened_at * Math.abs(l.contracts) * 100, 0);
+const qGain = q.legs.reduce((s, l) => s + l.gain, 0);
+const worstOpt = f.months.reduce((a, b) => (b.options < a.options ? b : a));
+const worst = f.months.reduce((a, b) => (b.ret < a.ret ? b : a));
+const fall = f.months.slice(-12).reduce((a, b) => (b.ret < a.ret ? b : a));
+const covers = f.coverage.map((c) => Math.round(c.short_calls));
+const pnlRows = f.months.map((m) => [month(m.month), money(m.options), money(m.other), signedPct(m.ret, 2)]);
+const secSource = `Source: ${t}’s SEC filings (Form N-PORT), to ${month(lastMonth.month)}. They arrive about 60 days after each quarter ends.`;
+---
+<Base title={`${t}: what it owns, how it pays and what could go wrong`} description={`${t} in plain English: the calls it has sold, every payout, and where the money came from. Updated every trading day.`}>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1 class="big">{t}</h1>
+        <p class="name">{f.name}</p>
+        <p class="small muted fresh"><i class:list={{ late: siteData.stale }}></i>Positions for {day(f.asof)}, priced at the previous close</p>
+      </div>
+      <div class="card pay">
+        <p class="muted">Latest monthly payout, per share</p>
+        <p class="big amount" data-count={latest.amount}>{payout(latest.amount!)}</p>
+        <div class="sparkrow"><div set:html={spark(f.payouts_12)} /><span class="small muted">Last 12 payouts</span></div>
+        <dl>
+          <div><dt><Term k="distribution rate">Current rate</Term></dt><dd class="big">{pct(f.current_rate)}</dd></div>
+          {f.trailing_rate && <div><dt>Last 12 months</dt><dd class="big">{pct(f.trailing_rate)}</dd></div>}
+          <div><dt>Fund size</dt><dd class="big">{money(f.net_assets)}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="flow" id="own">
+      <h2>What does {t} own?</h2>
+      <p class="narrow lead">{t} holds the stocks in the S&P 500 and sells <Term k="call">call options</Term> on about {pct(cover.short_calls, 0)} of the fund’s value. Right now it has sold calls at {list(calls.map((c) => int(c.strike)))}, ending {day(calls[0].expiry)}.</p>
+      <FundPicture fund={f} />
+      <details class="card">
+        <summary>See every option position</summary>
+        <div class="scroll"><table class="data">
+          <thead><tr><th>Position</th><th>Strike</th><th>Ends</th><th>Contracts</th><th>Price</th><th>Value</th><th>% of fund</th></tr></thead>
+          <tbody>{f.legs.map((l) => <tr><td>{l.type} {l.side === 'Written' ? 'sold' : 'bought'}</td><td>{int(l.strike)}</td><td>{day(l.expiry)}</td><td>{int(l.contracts)}</td><td>{usd(l.mark)}</td><td>{money(l.market_value)}</td><td>{pct(l.pct, 2).replace('-', '−')}</td></tr>)}</tbody>
+        </table></div>
+        <p class="small muted">A negative value is what the fund would pay to close the position. Source: NEOS daily holdings file, {day(f.asof)}.</p>
+      </details>
+    </section>
+
+    <section class="flow" id="pay">
+      <h2>How does it pay you?</h2>
+      <div class="card">
+        <Chart headline={payoutLine} source={`Source: NEOS distribution history, to ${day(latest.ex)}.`}
+          narrow={payoutBars(f.payouts, n)} wide={payoutBars(f.payouts, w)}
+          head={['Month', 'Payout per share']} rows={paid.map((p) => [month(p.ex), payout(p.amount!)])} />
+      </div>
+      <div class="grid2">
+        <div class="card calc" data-calc={last12.toFixed(4)}>
+          <h3>What would I have received?</h3>
+          <label>If you’d owned <input type="number" inputmode="numeric" min="0" value="100" aria-label="Number of shares" /> shares for the last 12 months</label>
+          <output class="big">{usd(last12 * 100)}</output>
+          <p class="small muted">Payouts only, before tax. It doesn’t include any change in the share price.</p>
+        </div>
+        <div class="card">
+          <h3>When’s the next one?</h3>
+          <dl class="dates">
+            {payPending && <div><dt>Being paid</dt><dd><strong>{day(latest.pay)}</strong><span>{payout(latest.amount!)} a share, if you owned it before {day(latest.ex, false)}</span></dd></div>}
+            <div><dt>Next cut-off</dt><dd>{upcoming
+              ? <><strong>{day(upcoming.ex)}</strong><span>{upcoming.amount ? `${payout(upcoming.amount)} a share` : 'Amount not announced yet'}</span></>
+              : <><strong>Not announced yet</strong><span>NEOS usually pays {t} in the second half of each month</span></>}</dd></div>
+          </dl>
+          <p class="small muted">You need to own the shares before the <Term k="ex-dividend date" /> to get the payout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow" id="money">
+      <h2>Where did the money come from?</h2>
+      <div class="card" data-views>
+        <Chart headline={f.pnl_headline!} source={secSource} narrow="" wide="" head={['Month', 'Options', 'Everything else', 'Fund return']} rows={pnlRows}>
+          <div class="keyrow">
+            <div class="seg" role="group" aria-label="Chart view"><button value="m" aria-pressed="true">Monthly</button><button value="c" aria-pressed="false">Running total</button></div>
+            <p class="key small"><span><i></i>Options</span><span><i class="o"></i>Everything else, mainly the stocks</span></p>
+          </div>
+          <div data-view="m">
+            <div class="only-narrow" set:html={pnlBars(f.months, { w: NARROW, h: 260 })} /><div class="only-wide" set:html={pnlBars(f.months, w)} />
+            <p class="small strip">Fund’s total return each month</p>
+            <div class="only-narrow" set:html={returnStrip(f.months, { w: NARROW, h: 96 })} /><div class="only-wide" set:html={returnStrip(f.months, { w: WIDE, h: 110 })} />
+          </div>
+          <div data-view="c" hidden><div class="only-narrow" set:html={pnlCumulative(f.months, { w: NARROW, h: 280 })} /><div class="only-wide" set:html={pnlCumulative(f.months, w)} /></div>
+        </Chart>
+      </div>
+      <div class="grid2">
+        <div class="card now">
+          <h3>The calls it has open now</h3>
+          <p class="big fig">{money(f.buyback_cost)}</p>
+          <p>is what it would cost {t} to buy them all back. If they end worthless, the fund keeps that money too.</p>
+          <p class="small muted">{f.mtd === null ? `We started recording the daily files on ${day(f.tracking_since)}, so a month-to-date result isn’t ready yet.` : `Estimated result this month, since ${day(f.daily[0].date)}: ${money(f.mtd)}. Trades made during the day can’t be seen in the daily files.`}</p>
+        </div>
+        <div class="card now">
+          <h3>At the last filing, {day(q.period)}</h3>
+          <p class="big fig">{money(qPremium)}</p>
+          <p>is what {t} had collected for the calls it had open then. At that day’s prices it was {money(Math.abs(qGain))} {qGain >= 0 ? 'ahead' : 'behind'} on them.</p>
+          <p class="small muted">Those calls have since ended. The SEC filing shows the average price they were sold at.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow" id="cover">
+      <h2>How much of the fund do the options cover?</h2>
+      <div class="card coverage">
+        <Chart headline={`Calls have covered between ${Math.min(...covers)}% and ${Math.max(...covers)}% of ${t} since ${month(f.coverage[0].date)}.`}
+          source={`Source: our calculation from SEC filings (quarter ends) and the NEOS daily file. S&P 500 level implied by ${Object.values(f.levels)[0]!.from_fund}’s options, which first appear in ${month(f.coverage[0].date)}.`}
+          narrow={coverageLine(f.coverage, { w: NARROW, h: 220 })} wide={coverageLine(f.coverage, { w: 560, h: 260 })}
+          head={['Date', 'Covered by calls']} rows={f.coverage.map((c) => [day(c.date), pct(c.short_calls)])} />
+        <div class="why"><h3>Why it matters</h3><p>More <Term k="coverage" /> means more income now, and less of the gain when markets rally. At {pct(cover.short_calls, 0)}, the other {pct(100 - cover.short_calls, 0)} of the fund can still rise with the market.</p></div>
+      </div>
+    </section>
+
+    <section class="flow" id="risk">
+      <h2>What could go wrong?</h2>
+      <div class="risks">
+        <div><h3>A strong rally leaves you behind</h3><p>The calls cost the fund money when the market jumps. In {month(worstOpt.month)} they lost <span class="loss">{money(Math.abs(worstOpt.options))}</span>. The fund still returned {signedPct(worstOpt.ret)}, but it gave up part of the gain.</p></div>
+        <div><h3>It still falls when the market falls</h3><p>Selling calls is not insurance. In {month(fall.month)} the options made {money(fall.options)}, and the rest of the fund lost <span class="loss">{money(Math.abs(fall.other))}</span>. The worst month so far was {month(worst.month)}, at <span class="loss">{signedPct(worst.ret)}</span>.</p></div>
+        <div><h3>The payout can change</h3><p>Nothing fixes the amount. It has been as high as {payout(high.amount!)} ({month(high.ex)}) and as low as {payout(low.amount!)} ({month(low.ex)}). A {pct(f.current_rate, 0)} rate is not a {pct(f.current_rate, 0)} return.</p></div>
+      </div>
+    </section>
+
+    <section class="downloads">
+      <h3>Download the data</h3>
+      <p>{[['Option positions', 'positions'], ['Payouts', 'payouts'], ['Monthly results', 'monthly-pnl']].map(([label, k]) => <a class="link" href={`/downloads/${t.toLowerCase()}-${k}.csv`} download>{label}</a>)}</p>
+      <p class="small muted">CSV files, from SEC filings and NEOS’s published files.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  section { margin-top: 88px; scroll-margin-top: 24px; }
+  h2 { font-size: clamp(28px, 4.6vw, 40px); font-weight: 700; letter-spacing: -.022em; }
+  h3 { font-size: 18px; font-weight: 600; }
+  .lead { font-size: 18px; }
+  .hero { margin-top: 24px; display: grid; gap: 24px; }
+  .hero > * { margin: 0; }
+  .hero h1 { font-size: clamp(72px, 13vw, 136px); font-weight: 600; }
+  .name { font-size: 20px; margin-top: 12px; }
+  .fresh { margin-top: 10px; }
+  .fresh i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--jade); margin-right: 9px; }
+  .fresh i.late { background: var(--amber); }
+  .amount { font-size: clamp(60px, 9vw, 84px); color: var(--jade); margin: 10px 0 6px; }
+  .sparkrow { display: flex; align-items: center; gap: 16px; }
+  .sparkrow div { width: 200px; }
+  .pay dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--grid); }
+  .pay dt { font-size: 14px; color: var(--muted); }
+  .pay dd { font-size: 25px; margin-top: 8px; }
+  @media (min-width: 800px) { .hero { grid-template-columns: 1fr 1.15fr; align-items: center; gap: 48px; margin-top: 48px; } section { margin-top: 128px; } }
+  details { padding-block: 6px; }
+  @media (min-width: 720px) { details.card { padding-block: 10px; } }
+  summary { cursor: pointer; font-weight: 600; min-height: 48px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 24px; font-weight: 400; color: var(--jade); }
+  details[open] summary::after { content: '−'; }
+  details p { margin: 14px 0; }
+  .calc label { display: block; margin: 14px 0 18px; line-height: 2.2; }
+  input { width: 96px; height: 46px; margin: 0 4px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--axis); background: transparent; color: var(--ink); font: 600 18px Inter, sans-serif; }
+  output { display: block; font-size: 52px; color: var(--jade); margin-bottom: 16px; }
+  .dates { margin: 14px 0; }
+  .dates div { padding: 12px 0; border-bottom: 1px solid var(--grid); }
+  .dates dt { color: var(--muted); font-size: 14px; }
+  .dates dd { display: grid; }
+  .dates span { font-size: 15px; color: var(--muted); }
+  .keyrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--jade); margin-right: 8px; }
+  .key i.o { background: var(--other); }
+  .strip { font-weight: 600; margin: 14px 0 4px; }
+  .now p + p { margin-top: 12px; }
+  .fig { font-size: 48px; margin: 18px 0 14px; }
+  .coverage { display: grid; gap: 28px; }
+  .why p { margin-top: 10px; }
+  @media (min-width: 800px) { .coverage { grid-template-columns: 1.7fr 1fr; gap: 56px; align-items: center; } }
+  .risks { display: grid; gap: 28px; }
+  .risks p { margin-top: 8px; }
+  .risks > div { border-top: 1px solid var(--axis); padding-top: 18px; }
+  @media (min-width: 800px) { .risks { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
+  .downloads a { display: inline-block; margin-right: 24px; padding: 6px 0; }
+  .downloads > * + * { margin-top: 8px; }
+</style>

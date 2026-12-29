@@ -1,0 +1,142 @@
+# One entry per NEOS fund. `page: true` switches on the fund's page.
+# `book` names what OTHER_HOLDINGS_TOTAL means for that fund.
+- ticker: SPYI
+  name: NEOS S&P 500 High Income ETF
+  group: covered-calls
+  options_on: S&P 500 INDEX
+  holds: S&P 500 stocks
+  book: S&P 500 stocks
+  page: true
+- ticker: QQQI
+  name: TODO
+  group: covered-calls
+  options_on: Nasdaq-100 Index
+  holds: Nasdaq-100 stocks
+  book: Nasdaq-100 stocks
+  page: false
+- ticker: IWMI
+  name: TODO
+  group: covered-calls
+  options_on: Russell 2000 Index
+  holds: Russell 2000 ETF (VTWO)
+  book: Other holdings
+  page: false
+- ticker: NIHI
+  name: TODO
+  group: covered-calls
+  options_on: MSCI EAFE Index
+  holds: EAFE ETF (IEFA)
+  book: Other holdings
+  page: false
+- ticker: IYRI
+  name: TODO
+  group: covered-calls
+  options_on: iShares U.S. Real Estate ETF
+  holds: US real estate stocks
+  book: US real estate stocks
+  page: false
+- ticker: MLPI
+  name: TODO
+  group: covered-calls
+  options_on: Alerian MLP ETF
+  holds: MLP / midstream stocks
+  book: Pipeline companies
+  page: false
+- ticker: SPYH
+  name: TODO
+  group: put-protection
+  options_on: S&P 500 INDEX
+  holds: S&P 500 stocks
+  book: S&P 500 stocks
+  page: false
+- ticker: QQQH
+  name: TODO
+  group: put-protection
+  options_on: Nasdaq-100 Index
+  holds: Nasdaq-100 stocks
+  book: Nasdaq-100 stocks
+  page: false
+- ticker: XSPI
+  name: TODO
+  group: synthetic
+  options_on: S&P 500 INDEX
+  holds: S&P 500 stocks
+  book: S&P 500 stocks
+  page: false
+- ticker: XQQI
+  name: TODO
+  group: synthetic
+  options_on: Nasdaq-100 Index
+  holds: Nasdaq-100 stocks
+  book: Nasdaq-100 stocks
+  page: false
+- ticker: BTCI
+  name: TODO
+  group: synthetic
+  options_on: Cboe Bitcoin US ETF Index
+  holds: T-bills + bitcoin ETFs
+  book: Other holdings
+  page: false
+- ticker: XBCI
+  name: TODO
+  group: synthetic
+  options_on: Cboe Bitcoin US ETF Index
+  holds: T-bills + bitcoin ETFs
+  book: Other holdings
+  page: false
+- ticker: NEHI
+  name: TODO
+  group: synthetic
+  options_on: iShares Ethereum Trust ETF
+  holds: T-bills + ether ETFs
+  book: Other holdings
+  page: false
+- ticker: IAUI
+  name: TODO
+  group: synthetic
+  options_on: SPDR Gold Shares
+  holds: T-bills + gold ETF
+  book: Other holdings
+  page: false
+- ticker: SLVI
+  name: TODO
+  group: synthetic
+  options_on: iShares Silver Trust
+  holds: T-bills + silver ETF
+  book: Other holdings
+  page: false
+- ticker: CSHI
+  name: TODO
+  group: put-spreads
+  options_on: S&P 500 INDEX
+  holds: T-bills
+  book: Other holdings
+  page: false
+- ticker: BNDI
+  name: TODO
+  group: put-spreads
+  options_on: S&P 500 INDEX
+  holds: Bond ETFs (BND, AGG)
+  book: Other holdings
+  page: false
+- ticker: HYBI
+  name: TODO
+  group: put-spreads
+  options_on: S&P 500 INDEX
+  holds: T-bills
+  book: Other holdings
+  page: false
+- ticker: TLTI
+  name: TODO
+  group: put-spreads
+  options_on: S&P 500 INDEX
+  holds: Treasury notes/bonds
+  book: Other holdings
+  page: false
+- ticker: NLSI
+  name: TODO
+  group: put-spreads
+  options_on: S&P 500 INDEX
+  holds: Long/short stocks
+  book: Long and short stocks
+  page: false

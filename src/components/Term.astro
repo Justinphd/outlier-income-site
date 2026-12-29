@@ -1,0 +1,6 @@
+---
+import { glossary, type TermKey } from '../lib/glossary';
+interface Props { k: TermKey }
+const { k } = Astro.props;
+---
+<button type="button" class="term" data-def={glossary[k]} aria-describedby="tip"><slot>{k}</slot></button>

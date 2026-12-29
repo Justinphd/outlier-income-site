@@ -1,0 +1,53 @@
+---
+import type { Fund } from '../lib/types';
+import { ladder, zones } from '../lib/charts';
+import { day, int, pct } from '../lib/format';
+import Term from './Term.astro';
+const { fund: f } = Astro.props as { fund: Fund };
+const { calls } = zones(f);
+const covered = f.coverage.at(-1)!.short_calls;
+const source = Object.values(f.levels)[0]!.from_fund;
+---
+<div class="card pic">
+  <div class="own">
+    <h3>What it holds</h3>
+    <div class="bar" aria-hidden="true"><i style={`flex:${f.holdings_pct}`}></i><i class="cash" style={`flex:${f.cash_pct}`}></i></div>
+    <dl>
+      <div><dt><b class="dot"></b>{f.book}</dt><dd class="big">{pct(f.holdings_pct)}</dd></div>
+      <div><dt><b class="dot cash"></b>Cash and other</dt><dd class="big">{pct(f.cash_pct)}</dd></div>
+    </dl>
+    <h3 class="second">How much has calls sold against it</h3>
+    <div class="bar" aria-hidden="true"><i class="cov" style={`flex:${covered}`}></i><i class="free" style={`flex:${100 - covered}`}></i></div>
+    <dl>
+      <div><dt><b class="dot cov"></b>Gains capped above the strikes</dt><dd class="big">{pct(covered, 0)}</dd></div>
+      <div><dt><b class="dot free"></b>Free to keep rising</dt><dd class="big">{pct(100 - covered, 0)}</dd></div>
+    </dl>
+  </div>
+  <div>
+    <h3>The calls it has sold</h3>
+    <div class="fade" set:html={ladder(f)} />
+    <p class="sr">{calls.map((c) => `Call sold at ${int(c.strike)}. Above it the fund keeps about ${Math.round(c.kept)}% of further gains.`).join(' ')}</p>
+    <p class="small muted">If the calls are still open when they end on {day(calls[0].expiry)}. The S&P 500 level is worked out from option prices in {source}’s file, so it’s approximate. The ladder isn’t drawn to scale. <Term k="strike">What’s a strike?</Term></p>
+  </div>
+</div>
+<style>
+  .pic { display: grid; gap: 40px; }
+  @media (min-width: 800px) { .pic { grid-template-columns: 1fr 1.1fr; gap: 64px; } }
+  h3 { font-size: 17px; font-weight: 600; margin-bottom: 18px; }
+  .bar { display: flex; gap: 2px; height: 44px; }
+  .bar i { background: var(--other); border-radius: 8px 3px 3px 8px; }
+  .bar i.cash { background: var(--muted); border-radius: 3px; min-width: 5px; }
+  dl { margin: 12px 0 0; }
+  dl div { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--grid); }
+  dd { font-size: 24px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--other); margin-right: 10px; }
+  .bar .cov, .dot.cov { background: var(--jade); }
+  .bar .free, .dot.free { background: none; box-shadow: inset 0 0 0 2px var(--axis); }
+  .bar .free { border-radius: 3px 8px 8px 3px; }
+  .second { margin-top: 36px; }
+  .dot.cash { background: var(--muted); }
+  div :global(.ladder) { width: 100%; max-width: 420px; margin-bottom: 14px; }
+  div :global(.ladder text) { font: 400 14px Inter, sans-serif; fill: var(--muted); }
+  div :global(.ladder .n) { font: 500 19px Oswald, sans-serif; fill: var(--ink); }
+  div :global(.ladder .m), div :global(.ladder .b) { fill: var(--ink); font-weight: 600; }
+</style>

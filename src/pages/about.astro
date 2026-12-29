@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { DISCLAIMER } from '../lib/config';
+---
+<Base title="About Outlier Income" description="What Outlier Income is, where the data comes from and how we work it out.">
+  <div class="wrap page">
+    <h1>About</h1>
+    <p>Outlier Income is a YouTube channel about income investing. We pay for the expensive data and run the analysis so you don’t have to. The aim is to help as many people as possible retire early.</p>
+    <h2>Where the data comes from</h2>
+    <p>Positions and payouts come from the files NEOS publishes. Monthly results come from each fund’s own SEC filings, which arrive about 60 days after a quarter ends.</p>
+    <h2>What we work out ourselves</h2>
+    <p>How much of a fund its options cover, how far away the strikes are, and the payout rates. Where a number is an estimate, the page says so.</p>
+    <h2>The small print</h2>
+    <p>{DISCLAIMER}</p>
+  </div>
+</Base>
+<style>.page { margin-top: 36px; } .page p { max-width: 62ch; margin-top: 12px; } h1 { font-size: clamp(38px, 6vw, 56px); letter-spacing: -.03em; } h2 { font-size: 24px; margin-top: 44px; }</style>

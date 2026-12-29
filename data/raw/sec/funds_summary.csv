@@ -1,0 +1,20 @@
+fund,holds,options_on,option_legs_seen,first_month,last_month,months,quarter_end_filings_with_options,latest_net_assets_usd,latest_legs
+SPYI,S&P 500 stocks,S&P 500 INDEX,Written Call:34,2022-09,2026-09,49,17,12248726730,2026-09-30: W Call 7790 x5098; W Call 7870 x5098
+QQQI,Nasdaq-100 stocks,Nasdaq-100 Index,Written Call:24,2024-01,2026-09,33,12,14882040536,2026-09-30: W Call 29975 x1224; W Call 30425 x1224
+IWMI,Russell 2000 ETF (VTWO),Russell 2000 Index,Written Call:20,2024-06,2026-09,28,10,1275956414,2026-09-30: W Call 3005 x1318; W Call 3050 x1318
+NIHI,EAFE ETF (IEFA),MSCI EAFE Index,Written Call:10,2025-09,2026-09,13,5,208437395,2026-09-30: W Call 3270 x211; W Call 3300 x211
+IYRI,US real estate stocks,iShares U.S. Real Estate ETF,Written Call:16,2025-01,2026-09,21,8,298204791,2026-09-30: W Call 104 x10617; W Call 105 x10617
+MLPI,MLP / midstream stocks,Alerian MLP ETF,Written Call:8,2025-12,2026-09,10,4,907212471,2026-09-30: W Call 56 x55618; W Call 57 x55618
+SPYH,S&P 500 stocks,S&P 500 INDEX,Written Call:7; Written Put:7; Purchased Put:7,2025-04,2026-09,18,7,35919161,2026-09-30: W Call 7830 x31; W Put 6510 x46; P Put 7130 x46
+QQQH,Nasdaq-100 stocks,Nasdaq-100 Index,Written Call:9; Written Put:9; Purchased Put:9,2024-09,2026-09,25,9,406253376,2026-09-30: W Call 30025 x90; W Put 26100 x134; P Put 27850 x134
+XSPI,S&P 500 stocks,S&P 500 INDEX,Written Call:6; Purchased Call:3; Written Put:3,2026-02,2026-09,8,3,118872126,2026-09-30: P Call 7500 x75; W Call 7790 x70; W Call 7870 x70; W Put 7500 x75
+XQQI,Nasdaq-100 stocks,Nasdaq-100 Index,Written Call:6; Purchased Call:3; Written Put:3,2026-02,2026-09,8,3,382298180,2026-09-30: W Call 29975 x43; P Call 30300 x62; W Call 30425 x43; W Put 30300 x62
+BTCI,T-bills + bitcoin ETFs,Cboe Bitcoin US ETF Index,Purchased Call:9; Written Call:18; Written Put:9,2024-10,2026-09,24,9,1383917723,2026-09-30: P Call 1390 x5705; W Call 1980 x1569; W Call 2060 x1569; W Put 1390 x5705
+XBCI,T-bills + bitcoin ETFs,Cboe Bitcoin US ETF Index,Written Call:6; Purchased Call:3; Written Put:3,2026-02,2026-09,8,3,206974717,2026-09-30: P Call 1390 x1385; W Call 1980 x308; W Call 2060 x308; W Put 1390 x1385
+NEHI,T-bills + ether ETFs,iShares Ethereum Trust ETF,Purchased Call:5; Written Call:8; Written Put:5,2025-12,2026-09,10,4,115608748,2026-09-30: P Call 12 x46402; W Call 20 x11071; W Call 22 x11071; W Put 12 x46402
+IAUI,T-bills + gold ETF,SPDR Gold Shares,Purchased Call:6; Written Call:12; Written Put:6,2025-06,2026-09,16,6,643811837,2026-09-30: P Call 370 x13691; W Call 418 x3917; W Call 428 x3917; W Put 370 x13691
+CSHI,T-bills,S&P 500 INDEX,Purchased Put:64; Written Put:64,2022-09,2026-09,49,17,1910391141,2026-09-30: P Put 6625 x622; P Put 6700 x622; P Put 6775 x622; W Put 6900 x622; P Put 7000 x622; W Put 7075 x622; W Put 7150 x622; W Put 7225 x622
+BNDI,"Bond ETFs (BND, AGG)",S&P 500 INDEX,Purchased Put:48; Written Put:48,2022-09,2026-09,49,17,189397823,2026-09-30: P Put 6850 x82; P Put 6925 x82; P Put 7025 x82; W Put 7175 x82; W Put 7260 x82; W Put 7320 x82
+HYBI,High-yield bonds + T-bills,S&P 500 INDEX,Purchased Put:27; Written Put:27,2024-09,2026-09,25,9,221387971,2026-09-30: P Put 6850 x97; P Put 6925 x97; P Put 7025 x97; W Put 7175 x97; W Put 7260 x97; W Put 7320 x97
+TLTI,Treasury notes/bonds,S&P 500 INDEX,Purchased Put:23; Written Put:23,2024-12,2026-09,22,8,18129265,2026-09-30: P Put 6850 x8; P Put 6925 x8; P Put 7025 x8; W Put 7175 x8; W Put 7260 x8; W Put 7320 x8
+NLSI,Long/short stocks,S&P 500 INDEX,Purchased Put:12; Written Put:12,2025-12,2026-09,10,4,4541274,2026-09-30: P Put 6850 x2; P Put 6925 x2; P Put 7025 x2; W Put 7175 x2; W Put 7260 x2; W Put 7320 x2
