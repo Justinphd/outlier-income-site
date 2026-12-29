@@ -43,7 +43,7 @@ main.wrap { display: flex; flex-direction: column; gap: 56px; padding-top: 48px;
 .fund-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .fund-card { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
 .fund-card h2 { font-weight: 700; font-size: 38px; line-height: 1.1; }
-.fund-card .big { font-family: Oswald, sans-serif; font-weight: 700; font-size: 52px; line-height: 1.1; color: var(--green); }
+.fund-card .big { font-family: Oswald, sans-serif; font-weight: 700; font-size: 52px; line-height: 1.1; color: var(--jade); }
 .spark { width: 100%; height: auto; display: block; }
 .stat-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--rule); padding: 10px 0; }
 .stat-row b { font-size: 19px; }
