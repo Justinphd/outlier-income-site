@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QQQI | Outlier Income</title>
+<meta name="description" content="What QQQI would have paid you since 2007, and whether your money would have lasted.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Outlier <span>Income</span></a>
+    <nav><a href="/">All funds</a></nav>
+  </div>
+</header>
+<div class="notice">
+  <p class="wrap"><strong>Mock-up.</strong> Before February 2024, the numbers are the real results of QQQX, an older call-selling fund. They hold the place of the QQQI backtest until it has been run. From February 2024 they are QQQI itself.</p>
+</div>
+
+<main class="wrap">
+  <div class="fund-title">
+    <h1>QQQI</h1>
+    <p class="name">NEOS Nasdaq-100 High Income ETF</p>
+    <p class="muted">Holds the Nasdaq-100 and sells call options on it to pay you every month.</p>
+  </div>
+
+  <section class="calc">
+    <div class="calc-inputs">
+      <div class="field">
+        <label for="amt">If you had invested</label>
+        <div class="amount"><span aria-hidden="true">$</span><input id="amt" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="from">Starting in</label>
+        <select id="from"></select>
+      </div>
+      <div class="presets" id="presets"></div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="label">You were paid</div><div class="num jade" id="avg"></div><div class="note">a month on average, <span id="total"></span> in all</div></div>
+      <div class="result"><div class="label">In the leanest year</div><div class="num" id="lean"></div><div class="note">a month, in <span id="lean-year"></span>. The best was <span id="best"></span>, in <span id="best-year"></span></div></div>
+      <div class="result"><div class="label">You have left</div><div class="num" id="left"></div><div class="note" id="left-note"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>What were you paid each year?</h2>
+      <p class="muted">Average monthly pay in each year, on <span class="js-amt"></span> invested in <span id="from-label"></span>. Pick a year to see each month.</p>
+      <p style="margin-top:4px;font-weight:600">Good pay doesn't mean your money is safe. Since launch, QQQI has paid about 1.2% of its price each month, so when the price has dropped, the pay has usually dropped too.</p>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div class="bars-scroll"><div class="bars" id="bars"></div></div>
+      <div class="months" id="months" hidden></div>
+    </div>
+    <div class="legend">
+      <span><span class="swatch" style="background:#0F9C78"></span>QQQI itself</span>
+      <span id="legend-old"><span class="swatch" style="background:#9DB0C9"></span>QQQX, holding the place of the backtest</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>What happened to your money?</h2>
+      <p class="muted">What your <span class="js-amt"></span> was worth, after spending every payment</p>
+    </div>
+    <div class="card chart-card">
+      <div class="chart">
+        <div class="y-axis" id="y-axis"></div>
+        <div class="plot" id="plot"></div>
+        <div></div>
+        <div class="x-axis" id="x-axis"></div>
+      </div>
+    </div>
+    <p class="small muted">The dashed line is what you put in. Pink marks the five crashes listed below.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Five big crashes</h2>
+      <p class="muted">If you had invested <span class="js-amt"></span> right at the top, just before each one began. Monthly pay compares the year before with the year after. Time to recover runs from the top until the price got back there.</p>
+    </div>
+    <div class="card table-card">
+      <table class="t">
+        <thead><tr><th scope="col" style="width:24%">When</th><th scope="col" style="width:13%">Fall</th><th scope="col" style="width:20%">Your money at its lowest</th><th scope="col" style="width:24%">Monthly pay</th><th scope="col" style="width:19%">Time to recover</th></tr></thead>
+        <tbody id="crashes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="method">
+    <h2>How this is worked out</h2>
+    <p>You buy once, never sell, and spend every payment. Falls are in the fund's price and leave out the income. QQQX pays every quarter, so each payment is spread over its three months. Nothing here allows for tax or inflation. Figures run to 28 December 2026.</p>
+  </section>
+</main>
+
+<script>window.FUND = { ticker: 'QQQI', proxy: 'QQQX' };</script>
+<script src="/data/qqqi.js"></script>
+<script src="/fund.js"></script>
+</body>
+</html>

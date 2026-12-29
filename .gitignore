@@ -1,12 +1,3 @@
 node_modules/
-dist/
-.astro/
-.venv/
-.cache/
-__pycache__/
-.pytest_cache/
-.env*
 .DS_Store
-screens/
-src/data/
-public/downloads/
+.wrangler/

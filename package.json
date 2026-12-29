@@ -1,25 +1,8 @@
 {
-  "name": "outlierincome-site",
+  "name": "outlier-income-site",
   "private": true,
-  "type": "module",
-  "version": "0.1.0",
   "scripts": {
-    "data": "${PYTHON:-python3} scripts/build_data.py",
-    "dev": "astro dev",
-    "build": "${PYTHON:-python3} scripts/build_data.py && astro build",
-    "preview": "astro preview",
-    "test": ".venv/bin/python -m pytest -q",
-    "screens": "node scripts/screens.ts"
-  },
-  "dependencies": {
-    "@observablehq/plot": "^0.6.19",
-    "astro": "^7.5.2",
-    "jsdom": "^31.3.0"
-  },
-  "devDependencies": {
-    "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.12",
-    "playwright": "^1.66.0",
-    "typescript": "^7.0.2"
+    "build": "echo 'Static site: nothing to build. Files are in site/.'",
+    "dev": "node serve.mjs"
   }
 }

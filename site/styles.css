@@ -1,0 +1,128 @@
+:root {
+  --navy: #11264A;
+  --jade: #1ED6A6;
+  --green: #0B6E54;
+  --line-green: #0F9C78;
+  --muted: #4A5B73;
+  --rule: #DCE5E9;
+  --bg: #F3F7F8;
+  --red: #C9252C;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--navy); font-family: Figtree, sans-serif; font-size: 17px; line-height: 1.5; }
+a { color: var(--green); }
+a:hover { color: var(--navy); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
+h1, h2, h3, .num { font-family: Oswald, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+
+/* Header and notice */
+.site-header { background: var(--navy); color: #fff; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 18px; padding-bottom: 18px; }
+.logo { font-family: Oswald, sans-serif; font-weight: 700; font-size: 24px; color: #fff; text-decoration: none; padding: 6px 0; }
+.logo span { color: var(--jade); }
+.site-header nav a { color: #fff; padding: 10px 0; }
+.notice { background: #FFE9A8; color: #3D2F00; }
+.notice p { padding: 12px 0; font-size: 15px; }
+
+main.wrap { display: flex; flex-direction: column; gap: 56px; padding-top: 48px; padding-bottom: 72px; }
+.section { display: flex; flex-direction: column; gap: 20px; }
+.section-head { display: flex; flex-direction: column; gap: 4px; }
+.section h2 { font-weight: 600; font-size: 32px; line-height: 1.2; }
+.card { background: #fff; border: 1px solid var(--rule); border-radius: 16px; }
+
+/* Homepage */
+.hero { max-width: 820px; display: flex; flex-direction: column; gap: 16px; padding-top: 16px; }
+.hero h1 { font-weight: 700; font-size: 58px; line-height: 1.1; }
+.hero p { font-size: 20px; color: var(--muted); }
+.lead { font-weight: 600; font-size: 19px; }
+.fund-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.fund-card { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.fund-card h2 { font-weight: 700; font-size: 38px; line-height: 1.1; }
+.fund-card .big { font-family: Oswald, sans-serif; font-weight: 700; font-size: 52px; line-height: 1.1; color: var(--green); }
+.spark { width: 100%; height: auto; display: block; }
+.stat-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--rule); padding: 10px 0; }
+.stat-row b { font-size: 19px; }
+.good { color: var(--green); }
+.bad { color: var(--red); }
+.button { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { color: var(--jade); }
+.next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.next-card { border: 2px dashed #B4C3CF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+.next-card h3 { font-weight: 700; font-size: 28px; line-height: 1.15; }
+.next-card .soon { margin-top: 10px; font-weight: 600; font-size: 15px; }
+
+/* Fund page */
+.fund-title { display: flex; flex-direction: column; gap: 8px; }
+.fund-title h1 { font-weight: 700; font-size: 64px; line-height: 1.05; }
+.fund-title .name { font-size: 20px; font-weight: 600; }
+
+.calc { background: var(--navy); color: #fff; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 32px; }
+.calc-inputs { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 8px; flex: 1 1 260px; }
+.field label { font-weight: 600; }
+.amount { display: flex; align-items: center; background: #fff; color: var(--navy); border-radius: 12px; padding: 0 18px; font-family: Oswald, sans-serif; font-size: 36px; font-weight: 600; }
+.amount input { border: 0; background: transparent; color: var(--navy); font: inherit; width: 100%; min-width: 0; padding: 10px 4px; outline-offset: 6px; }
+.field select { font-family: Figtree, sans-serif; font-size: 18px; font-weight: 600; color: var(--navy); background: #fff; border: 0; border-radius: 12px; height: 74px; padding: 0 16px; width: 100%; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 320px; }
+.presets button { flex: 1 1 52px; min-height: 48px; border-radius: 12px; border: 1px solid #6F86AB; background: transparent; color: #fff; font-family: Figtree, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; }
+.presets button[aria-pressed="true"] { background: var(--jade); color: #0B1B36; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px; border-top: 1px solid #3A5078; padding-top: 28px; }
+.result { display: flex; flex-direction: column; gap: 4px; }
+.result .label { font-weight: 600; }
+.result .num { font-weight: 700; font-size: 56px; line-height: 1.1; }
+.result .note { color: #D3DCEA; }
+.jade { color: var(--jade); }
+.pink { color: #FF8A8D; }
+
+.bars-scroll { padding: 20px; overflow-x: auto; }
+.bars { min-width: 860px; height: 262px; display: flex; align-items: flex-end; gap: 2px; }
+.bar { flex: 1 1 0; max-width: 120px; min-width: 0; min-height: 44px; border: 0; background: transparent; border-radius: 10px; padding: 6px 4px; font-family: Figtree, sans-serif; color: var(--navy); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bar[aria-expanded="true"] { background: var(--rule); }
+.bar[aria-expanded="true"] .yr { font-weight: 700; }
+.bar .v { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.bar .fill { display: block; width: 100%; border-radius: 5px 5px 0 0; }
+.bar .yr { font-size: 14px; }
+.months { border-top: 1px solid var(--rule); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.months-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.months-head h3 { font-weight: 600; font-size: 26px; line-height: 1.2; }
+.close { min-height: 44px; padding: 0 18px; border: 1px solid #B4C3CF; border-radius: 12px; background: #fff; color: var(--navy); font-family: Figtree, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; }
+.month-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr)); gap: 10px; }
+.month { border-radius: 12px; padding: 12px 14px; }
+.month .n { font-size: 15px; color: #3C4E68; }
+.month .num { font-weight: 600; font-size: 26px; line-height: 1.25; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; }
+
+.chart-card { padding: 24px 24px 16px; }
+.chart { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 8px; }
+.y-axis, .plot { position: relative; height: 320px; }
+.y-axis { font-size: 14px; color: var(--muted); }
+.y-axis div { position: absolute; right: 0; transform: translateY(-50%); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.band { position: absolute; top: 0; bottom: 0; background: #FBDCDD; }
+.x-axis { position: relative; height: 28px; font-size: 14px; color: var(--muted); }
+.x-axis div { position: absolute; top: 8px; }
+
+.table-card { overflow-x: auto; padding: 8px; }
+.t { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; }
+.t th, .t td { padding: 18px 16px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.t tbody tr:last-child th, .t tbody tr:last-child td { border-bottom: 0; }
+.t thead th { font-size: 14px; font-weight: 600; color: var(--muted); padding-top: 12px; padding-bottom: 12px; }
+.t .crash { font-weight: 700; font-size: 18px; }
+.t .when { font-weight: 400; font-size: 15px; color: var(--muted); }
+.t .fall { font-family: Oswald, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--red); }
+.method { display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--muted); max-width: 760px; }
+.method h2 { font-family: Figtree, sans-serif; font-size: 17px; font-weight: 700; color: var(--navy); }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 40px; }
+  .fund-title h1 { font-size: 48px; }
+  .calc { padding: 24px; }
+  .result .num { font-size: 44px; }
+}
