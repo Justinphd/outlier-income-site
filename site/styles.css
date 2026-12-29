@@ -21,7 +21,7 @@ h1, h2, h3, p { margin: 0; }
 .small { font-size: 15px; }
 
 /* Header and notice */
-.site-header { background: var(--navy); color: #fff; }
+.site-header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 10; }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 18px; padding-bottom: 18px; }
 .logo { font-family: Oswald, sans-serif; font-weight: 700; font-size: 24px; color: #fff; text-decoration: none; padding: 6px 0; }
 .logo span { color: var(--jade); }
