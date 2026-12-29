@@ -62,7 +62,7 @@
     $('rng-summary').innerHTML = `Out of <b>${R.length}</b> possible starting months, you ended up with more than you put in <b>${up}</b> times (${Math.round(up / R.length * 100)}%).`;
 
     // One bar per starting month: money left after the window, against what you put in.
-    const lo = Math.min(0.4, ...R.map(r => r.left)), hi = Math.max(1.6, ...R.map(r => r.left));
+    const lo = Math.min(0.85, ...R.map(r => r.left)) * 0.95, hi = Math.max(1.15, ...R.map(r => r.left)) * 1.02;
     const Y = v => 220 - (v - lo) / (hi - lo) * 220, w = 1000 / R.length;
     const bars = R.map((r, j) => {
       const y0 = Y(1), y1 = Y(r.left);
@@ -71,7 +71,7 @@
     $('rng-plot').innerHTML = `<svg viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label="Money left after ${years} years for each starting month">
       ${bars}<line x1="0" x2="1000" y1="${Y(1)}" y2="${Y(1)}" stroke="#11264A" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg>`;
     const ticks = [];
-    R.forEach((r, j) => { const m = D.months[r.f]; if (m.slice(5) === '01' && (+m.slice(0, 4) - 2007) % 2 === 0) ticks.push(`<div style="left:${j * w / 10}%">${m.slice(0, 4)}</div>`); });
+    R.forEach((r, j) => { const m = D.months[r.f]; if (m.slice(5) === '01' && (+m.slice(0, 4) - 2008) % (innerWidth < 640 ? 4 : 2) === 0) ticks.push(`<div style="left:${j * w / 10}%">${m.slice(0, 4)}</div>`); });
     $('rng-x').innerHTML = ticks.join('');
     $('rng-top').textContent = usd(hi * amt);
     $('rng-mid').textContent = usd(amt);

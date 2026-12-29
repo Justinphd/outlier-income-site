@@ -159,3 +159,11 @@ main.wrap { display: flex; flex-direction: column; gap: 56px; padding-top: 48px;
 .rng-axis-title { text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
 #rng-plot { cursor: crosshair; touch-action: pan-y; }
 #rng-plot rect.on { fill: var(--navy); }
+@media (max-width: 640px) {
+  .rng-cards { gap: 10px; }
+  .rng-card { padding: 12px 16px; }
+  .rng-label { font-size: 19px; }
+  .rng-when { margin-bottom: 4px; }
+  .rng-row { padding: 5px 0; }
+  .rng-row b { font-size: 18px; }
+}
