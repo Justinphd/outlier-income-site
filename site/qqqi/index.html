@@ -68,6 +68,7 @@
     <div class="section-head">
       <h2>What happened to your money?</h2>
       <p class="muted">What your <span class="js-amt"></span> was worth, after spending every payment</p>
+      <p class="left-sentence" id="left-sentence"></p>
     </div>
     <div class="card chart-card">
       <div class="chart">
@@ -77,7 +78,7 @@
         <div class="x-axis" id="x-axis"></div>
       </div>
     </div>
-    <p class="small muted">The dashed line is what you put in. Pink marks the five crashes listed below.</p>
+    <p class="small muted">The dashed line is what you put in. Pink marks the five crashes in the table below.</p>
   </section>
 
   <section class="section">
@@ -93,6 +94,33 @@
     </div>
   </section>
 
+  <section class="section rng">
+    <div class="section-head">
+      <h2>Does it matter when you start?</h2>
+      <p class="muted">Starting in January 2007 means buying just before the worst crash in the record. Here the same test runs from every possible starting month instead: buy <span class="js-amt"></span>, spend every payment, and see what's left after <span id="rng-span"></span> years.</p>
+    </div>
+    <div class="rng-years" id="rng-years" role="group" aria-label="How many years">
+      <button type="button" data-y="5">5 years</button><button type="button" data-y="10">10 years</button><button type="button" data-y="15">15 years</button>
+    </div>
+    <div class="rng-cards" id="rng-cards"></div>
+    <p id="rng-summary"></p>
+    <div class="card chart-card">
+      <div class="rng-chart-head">
+        <div class="rng-chart-title">Money left after <span class="rng-yrs"></span> years, for each month you could have bought</div>
+        <div class="rng-readout" id="rng-readout"></div>
+      </div>
+      <div class="chart">
+        <div class="y-axis"><div style="top:0%" id="rng-top"></div><div id="rng-mid"></div><div style="top:100%" id="rng-bot"></div></div>
+        <div class="plot" id="rng-plot"></div>
+        <div></div>
+        <div class="x-axis" id="rng-x"></div>
+        <div></div>
+        <div class="rng-axis-title">The month you bought</div>
+      </div>
+    </div>
+    <p class="small muted">Each bar is one starting month. Its height is what your money was worth after <span class="rng-yrs"></span> years, having spent every payment. Green bars ended above the dashed line (what you put in), red bars below it.</p>
+  </section>
+
   <section class="method">
     <h2>How this is worked out</h2>
     <p>You buy once, never sell, and spend every payment. Falls are in the fund's price and leave out the income. QQQX pays every quarter, so each payment is spread over its three months. Nothing here allows for tax or inflation. Figures run to 28 December 2026.</p>
@@ -101,6 +129,7 @@
 
 <script>window.FUND = { ticker: 'QQQI', proxy: 'QQQX' };</script>
 <script src="/data/qqqi.js"></script>
+<script src="/range.js"></script>
 <script src="/fund.js"></script>
 </body>
 </html>

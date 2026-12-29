@@ -127,3 +127,35 @@ main.wrap { display: flex; flex-direction: column; gap: 56px; padding-top: 48px;
   .calc { padding: 24px; }
   .result .num { font-size: 44px; }
 }
+
+/* Range of start dates */
+.rng-years { display: flex; gap: 8px; flex-wrap: wrap; }
+.rng-years button { min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--rule); background: #fff; color: var(--navy); font-family: Figtree, sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; }
+.rng-years button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.rng-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.rng-card { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 20px; border-top: 5px solid var(--muted); }
+.rng-card.lo { border-top-color: var(--red); }
+.rng-card.hi { border-top-color: var(--jade); }
+.rng-label { font-family: Oswald, sans-serif; font-size: 22px; font-weight: 600; }
+.rng-when { color: var(--muted); margin-bottom: 8px; }
+.rng-row { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--rule); padding: 8px 0; gap: 12px; }
+.rng-row b { font-size: 20px; }
+.rng-row b.bad { color: var(--red); }
+.rng-row b.good { color: var(--green); }
+
+.left-sentence { font-size: 20px; font-weight: 600; margin-top: 4px; }
+.left-sentence .bad { color: var(--red); }
+.left-sentence .good { color: var(--green); }
+.band-label { position: absolute; bottom: 8px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; white-space: nowrap; font-size: 13px; font-weight: 600; color: #9B1C22; pointer-events: none; }
+.band-label .short { display: none; }
+@media (max-width: 640px) {
+  .band-label { display: none; }
+}
+.rng-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-bottom: 28px; }
+.rng-chart-title { font-weight: 700; font-size: 17px; }
+.rng-readout { font-size: 16px; min-height: 24px; }
+.rng-readout .good { color: var(--green); }
+.rng-readout .bad { color: var(--red); }
+.rng-axis-title { text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); }
+#rng-plot { cursor: crosshair; touch-action: pan-y; }
+#rng-plot rect.on { fill: var(--navy); }

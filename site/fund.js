@@ -69,6 +69,9 @@
       : (ch * 100).toFixed(0) + '% more than you put in';
     document.querySelectorAll('.js-amt').forEach(el => { el.textContent = amt; });
     $('from-label').textContent = fromLabel;
+    const yrs = Math.round(pay.length / 12);
+    $('left-sentence').innerHTML = `After ${yrs} years of payments, to ${LONG[+D.months[N - 1].slice(5) - 1]} ${D.months[N - 1].slice(0, 4)}, you would have had <b class="${ch < -0.005 ? 'bad' : 'good'}">${usd(left)}</b> left: ` +
+      (ch < -0.005 ? `${Math.abs(ch * 100).toFixed(0)}% less than you put in.` : `${(ch * 100).toFixed(0)}% more than you put in.`);
 
     // Yearly pay bars
     const mx = hi.v || 1, sel = state.yr;
@@ -119,9 +122,11 @@
     }
     $('y-axis').innerHTML = yTicks.join('');
     const at = d => D.months.indexOf(d.slice(0, 7)) - 1 + (+d.slice(8, 10)) / 31;
-    const bands = D.cr.filter(c => at(c.low) > s).map(c => {
+    const bands = D.cr.filter(c => at(c.low) > s).map((c, k) => {
       const a = Math.max(0, X(at(c.peak)) / 10), b = X(at(c.low)) / 10;
-      return `<div class="band" style="left:${a}%;width:${Math.max(b - a, 0.5)}%"></div>`;
+      const mid = (a + b) / 2, side = mid > 80 ? 'right' : mid < 12 ? 'left' : 'mid';
+      return `<div class="band" style="left:${a}%;width:${Math.max(b - a, 0.5)}%"></div>` +
+        `<div class="band-label ${side} ${k % 2 ? 'low' : ''}" style="left:${mid}%"><span class="full">${c.name.replace(/^The /, '')}</span><span class="short">${c.peak.slice(0, 4) === '2007' ? '2008' : c.low.slice(0, 4)}</span></div>`;
     }).join('');
     const pOld = f === 0 ? path(pts.filter(p => p.i <= D.h)) : '';
     const pNew = path(pts.filter(p => p.i >= D.h));
@@ -152,6 +157,7 @@
         <td>${rec}</td>
       </tr>`;
     }).join('');
+    document.dispatchEvent(new CustomEvent('fund:render', { detail: { amt: A } }));
   }
 
   render();
